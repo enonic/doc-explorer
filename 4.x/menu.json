@@ -1,0 +1,66 @@
+{
+  "menuItems": [
+    {
+      "title": "Getting started",
+      "document": "start"
+    },
+    {
+      "title": "Admin",
+      "document": "admin"
+    },
+    {
+      "title": "Collections",
+      "document": "collections"
+    },
+    {
+      "title": "Documents",
+      "document": "documents"
+    },
+    {
+      "title": "Document types",
+      "document": "doctypes"
+    },
+    {
+      "title": "Stop Words",
+      "document": "stopwords"
+    },
+    {
+      "title": "Synonyms",
+      "document": "synonyms"
+    },
+    {
+      "title": "Interfaces",
+      "document": "interfaces"
+    },
+    {
+      "title": "Collectors",
+      "document": "collectors"
+    },
+    {
+      "title": "API Keys",
+      "document": "keys"
+    },
+    {
+      "title": "GraphQL API",
+      "document": "graphql"
+    },
+    {
+      "title": "Ingest API",
+      "document": "ingest"
+    },
+    {
+      "title": "Collector API",
+      "document": "lib-explorer"
+    },
+    {
+      "title": "Upgrading",
+      "document": "upgrading",
+      "menuItems": [
+        {
+          "title": "Upgrading Collector",
+          "document": "upgrade-collector"
+        }
+      ]
+    }
+  ]
+}
