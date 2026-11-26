@@ -3,6 +3,9 @@
       "label": "1.5",
       "checkout": "1.5"
     }, {
+      "label": "4.x",
+      "checkout": "4.x"
+    }, {
       "label": "stable",
       "checkout": "master",
       "latest": true
