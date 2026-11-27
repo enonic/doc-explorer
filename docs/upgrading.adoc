@@ -8,28 +8,72 @@ When the explorer application starts, it will automatically check if migration s
 
 Any migrations that requires user input will be initiated via UI.
 
-== From 1.x -> 4.x
+== From 4.x -> 5.x
 
-After installing Explorer 4.0, it will automatically initiate a migration of all of your old data.
+Explorer 5 is the release for Enonic XP 8. It requires XP 8.1 or later, and cannot be installed on XP 7. Explorer 4 remains the version to use on XP 7, and cannot be installed on XP 8.
 
-When the automated upgrade is complete, a manual step will follow
+The upgrade is therefore done as a part of upgrading your installation to XP 8:
 
-=== Synonyms 4.0
+. Follow the https://developer.enonic.com/docs/platform/stable/upgrade/xp7[XP 7 to XP 8 upgrade guide]. The Explorer data (collections, documents, document types, interfaces, synonyms, stop words, API keys and journals) is stored in regular XP repositories, and is moved together with the rest of your data.
+. Install Explorer 5 on the XP 8 installation. Explorer 4 and 5 are the same application, so version 5 takes the place of version 4.
+. Upgrade any other application that depends on Explorer, see <<#collectors_5, Collectors>> and <<#interface_selector_5, Interface selector>> below.
 
-In order for the legacy synonyms to work in Explorer 4.0, Explorer needs to know which language(s) the old synonyms are written in. This is needed to apply optimal stemming at index time.
+The data model is the same in Explorer 4 and 5, so there is no Explorer-specific data migration and no manual step in the Explorer admin.
 
-. Go to the Synonyms page and edit your Thesauri.
-First you pick which language(s) that Thesaurus will consist of. You may add more languages later.
-+
-Whatever language(s) you have choosen are now available in the *from* and *to* language dropdowns.
-+
-Once you have filled those in, you can click btn:[Migrate], and the magic will happen :)
-Once that's done click the *[Save]* button.
+=== APIs
 
-. Repeat this step for each Thesauri until they are all migrated.
+The <<graphql#, GraphQL API>> and the <<ingest#, Ingest API>> have the same endpoints, API keys and request formats as before. Clients of the APIs do not need to change.
 
-NOTE: Your old Thesauri may have been a "jungle" of multiple languages. Each synonym has a language dropdown, so it's easy to change language on it.
+If the APIs are exposed through vhosts, remember to bring the mappings along to the `com.enonic.xp.web.vhost.cfg` file of the XP 8 installation.
 
-=== Upgrading collectors
+=== License
 
-We have created a dedicated document with details on how to <<upgrade-collector#, upgrade a custom collector>>.
+Explorer 5 is validated against the XP 8 license. A license installed for Explorer 4 on XP 7 is not valid for Explorer 5, so make sure you have an XP 8 license at hand, and install it from the top bar of the Explorer admin.
+
+=== Notifications
+
+The e-mails sent after a collector job were previously sent from a fixed Enonic address. They are now sent from the default sender of your XP installation, which must be configured for the notifications to be sent. See <<collections#notifications, Notifications>>.
+
+NOTE: This change was introduced in Explorer 4.7, and only affects you if you upgrade from an older version.
+
+=== Explorer admin
+
+Explorer is now launched from the new XP menu of XP 8, and the menu is also available from the top bar of the Explorer admin. Apart from this, the Explorer admin works as before.
+
+[#collectors_5]
+=== Collectors
+
+The built-in <<collectors#the_webcrawler_collector, Webcrawler>> is upgraded together with Explorer, and existing collections using it keep their configuration and schedules.
+
+Custom collectors are separate applications that must be upgraded to XP 8 and rebuilt with version 5 of the Explorer library. We have created a dedicated document with details on how to <<upgrade-collector#, upgrade a custom collector>>.
+
+[#interface_selector_5]
+=== Interface selector
+
+Applications that let editors pick an Explorer interface in Content Studio, using the `interfaceSelector` that is bundled with the Explorer library, must be changed. In XP 8 the selector is an admin extension instead of a service, so the `CustomSelector` input must reference it with `extension` instead of `service`:
+
+.Explorer 4
+[source,xml]
+----
+<input name="interface" type="CustomSelector">
+  <label>Interface</label>
+  <config>
+    <service>interfaceSelector</service>
+  </config>
+</input>
+----
+
+.Explorer 5
+[source,yaml]
+----
+- type: "CustomSelector"
+  name: "interface"
+  label: "Interface"
+  extension: "interfaceSelector"
+----
+
+See <<interfaces#content_studio, Selecting an interface in Content Studio>>.
+
+== Older versions
+
+For upgrading from Explorer 1.x to 4.x, see the https://developer.enonic.com/docs/explorer/4.x/upgrading[Explorer 4 upgrade notes].

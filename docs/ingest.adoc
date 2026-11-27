@@ -12,7 +12,7 @@ The API's default location is:
 
 === Production deployment
 
-Use https://developer.enonic.com/docs/xp/stable/deployment/vhosts[vhosts] to deploy the API on a custom domain/URL.
+Use https://developer.enonic.com/docs/platform/stable/config/vhosts[vhosts] to deploy the API on a custom domain/URL.
 
 .com.enonic.xp.web.vhost.cfg
 [source,cfg]

@@ -49,3 +49,35 @@ CAUTION: Be careful when adding stop words, it may quickly lead to an empty sear
 Synonyms:: Optionally add one or more thesauri. They will be used to "decorate" the query, and hopefully provide better results.
 +
 TIP: Read more about <<#synonyms, Synonyms>>.
+
+[#content_studio]
+== Selecting an interface in Content Studio
+
+A site application that provides a search page will typically let the editor choose which interface to search. The Explorer library ships with an admin extension for this, which lists the available interfaces in a https://developer.enonic.com/docs/cms/stable/schemas/form-items/customselector[CustomSelector] input.
+
+To use it, include the Explorer library in your application:
+
+.build.gradle
+[source,groovy]
+----
+dependencies {
+  include "com.enonic.lib:lib-explorer:5.x.x"
+}
+----
+
+Then add a `CustomSelector` input that references the `interfaceSelector` extension to your form:
+
+[source,yaml]
+----
+- type: "CustomSelector"
+  name: "interface"
+  label: "Interface"
+  occurrences:
+    min: 0
+    max: 1
+  extension: "interfaceSelector"
+----
+
+The value stored in the content is the name of the selected interface.
+
+NOTE: In Explorer 4 the selector was a service, referenced with `service` instead of `extension`.

@@ -37,7 +37,7 @@ This will take you to the environment dashboard.
 
 Launch the Explorer admin from the top right `XP menu -> Explorer`.
 
-NOTE: Only users with the role `system.admin`, or `com.enonic.explorer` (created when Explorer was installed) can see and access the Explorer admin.
+NOTE: Only users with the role `system.admin`, or `com.enonic.app.explorer.admin` (created when Explorer was installed) can see and access the Explorer admin.
 
 The initial view should look something like this:
 

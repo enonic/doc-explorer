@@ -2,147 +2,97 @@
 :toc: right
 :toclevels: 5
 
-In order to make further development easier and to clean up old tech dept both lib-explorer and app-explorer have gotten new major releases.
-As such there are some breaking changes to the API's.
+This document explains what is needed to move a custom collector to a new major version of Explorer.
 
-This document explains what is needed to move from
+== From 4.x to 5.x
 
-* lib-explorer-3.x.x to lib-explorer-4.x.x
-* app-explorer-1.5.x to app-explorer-4.x.x
+Explorer 5 is the release for Enonic XP 8. A collector built for Explorer 4 is an XP 7 application, and must be upgraded to XP 8 and rebuilt with lib-explorer 5 before it can be installed next to Explorer 5.
 
-== Development
+This section explains what is needed to move from
+
+* lib-explorer-4.x.x to lib-explorer-5.x.x
+* app-explorer-4.x.x to app-explorer-5.x.x
+
+The Collector API itself is unchanged: the `Collector` class, the `collectors.json` file, the `documentTypes.json` file and the React component of the collector form all work the same way as in Explorer 4.
+
+=== Upgrade the application to XP 8
+
+A collector is a regular XP application, so start by following the general guide for https://developer.enonic.com/docs/code/stable/upgrade/xp7[upgrading Enonic apps from XP 7 to XP 8]. It covers the new Gradle setup, the `enonic.yaml` application descriptor and the conversion of XML descriptors to YAML.
 
 === Dependencies
 
 ==== gradle.properties
 
-lib-explorer-4.0.0 (and app-explorer-4.0.0) requires xpVersion=7.12.2
+lib-explorer-5.0.0 (and app-explorer-5.0.0) requires XP 8.1.
 
 .gradle.properties
 [source,properties]
 ----
-xpVersion=7.12.2
+xpVersion=8.1.1
 ----
 
 ==== build.gradle
 
-In build.gradle you have to bump lib-explorer version to 4.0.0.
+In build.gradle you have to bump the lib-explorer version to 5.0.0.
 
 .build.gradle
 [source,groovy]
 ----
 dependencies {
-  include "com.enonic.lib:lib-explorer:4.x.x"
+  include "com.enonic.lib:lib-explorer:5.x.x"
 }
 ----
 
-== Installation
+Other Enonic libraries used by your collector must be upgraded to their XP 8 versions as well.
 
-=== Document-types
+NOTE: lib-explorer no longer depends on `lib-util` and `lib-guillotine`. If your collector imports `/lib/util` or `/lib/guillotine` without declaring them, add them to your own `build.gradle`.
 
-Collectors are now supposed to provide their own documentTypes.
+=== Task descriptor
 
-See https://developer.enonic.com/learn/building-custom-collectors/stable/document-type[Managed document types].
+XP 8 uses YAML descriptors, so the task descriptor of the collector must be converted from XML to YAML. The parameters passed to the task are the same as before.
 
-=== Deprecations
+.src/main/resources/tasks/<taskName>/<taskName>.yaml
+[source,yaml]
+----
+kind: "Task"
+description: "Collect"
+form:
+  - type: "TextLine"
+    name: "collectionId"
+    label: "Collection ID"
+    occurrences:
+      min: 0
+      max: 1
+  - type: "TextLine"
+    name: "collectorId"
+    label: "Collector ID"
+    occurrences:
+      min: 1
+      max: 1
+  - type: "TextLine"
+    name: "configJson"
+    label: "Config JSON"
+    occurrences:
+      min: 1
+      max: 1
+  - type: "TextLine"
+    name: "language"
+    label: "Language"
+    occurrences:
+      min: 0
+      max: 1
+----
 
-==== Register
+=== TypeScript
 
-* In lib-explorer-3.0.0/app-explorer-1.5.0 the register function would log a deprecation warning.
-* In lib-explorer-4.0.0/app-explorer-4.0.0 the register function will now throw a deprecation error.
+Type definitions for lib-explorer are now published to npm as https://www.npmjs.com/package/@enonic-types/lib-explorer[@enonic-types/lib-explorer], with the same version number as the library. If your collector has its own copies of these types, you can remove them.
 
-IMPORTANT: The register function is deprecated and will throw an error!
+See <<lib-explorer#typescript, TypeScript>> for how to set it up.
 
-Simply remove it from `src/main/resources/main.ts`
+=== Notifications
 
-==== Unregister
+The e-mails sent when a collector job is done no longer use a fixed sender address. They are now sent from the default sender of the XP installation, see <<collections#notifications, Notifications>>.
 
-WARNING: The unregister function is deprecated and will log a warning.
+== Older versions
 
-Simply remove it from `src/main/resources/main.ts`
-
-== Configuration
-
-=== collectors.json
-
-The collectors.json file has been simplified a bit.
-
-* `configAssetPath` has been renamed to `formAssetPath`.
-* `componentPath` has been replaced by `formLibraryName`
-
-Renamed:
-
- < "configAssetPath": "collector/form/SampleCollector.esm.js",
- > "formAssetPath": "collector/form/SampleCollector.esm.js",
-
-Replaced:
-
- < "componentPath": "window.SampleCollector.Collector",
- > "formLibraryName": "SampleCollector",
-
-IMPORTANT: The SampleCollector.tsx is now expected to export a React Component named `Collector`.
-
-CAUTION: The old syntax is still supported, but might be removed in a future release.
-
-=== React Component
-
-The previous way to implement a Collector React Component was strongly hooked to semantic-ui-react-form, which had various complexity issues.
-
-The new way uses React.forwardRef and React.useImperativeHandle in order for the (child) Collector component to provide callbacks that the (parent) Collection component can run when appropriate.
-
-These are named *afterReset* and *validate*:
-
-* When the *[Reset]* button is clicked: the (parent) Collection component will reset it's state, but whatever state is internal to the (child) Collector component needs to be handled inside it's *afterReset* function.
-* When the *[Save]* button is clicked: the (parent) Collection component will validate it's own input fields, but whatever inputs are provided by the (child) Collector component, should be handeled inside it's own *validate* function.
-
-These props are removed:
-
-* [red]*context* object (sort of replaced by collectorConfig)
-* [red]*dispatch* function (sort of replaced by setCollectorConfig)
-* [red]*isFirstRun* ref (no longer needed)
-* [red]*path* string (no longer needed)
-
-These props are added:
-
-* [lime]*collectorConfig* (object)
-* [lime]*setCollectorConfig* (setState function)
-* [lime]*setCollectorConfigErrorCount* (setState function)
-
-This prop is untouched:
-
-* [green]*explorer* (object)
-
-See https://developer.enonic.com/learn/building-custom-collectors/stable/form[Collector form].
-
-== Run
-
-=== Task
-
-==== Task Descriptor XML
-
-* [red]*name* has been replaced by [lime]*collectionId*.
-* [lime]*language* has been added.
-
-See https://developer.enonic.com/learn/building-custom-collectors/stable/task#task_schema[Task schema].
-
-==== Journal
-
-collector.addSuccess() and collector.addError() no longer takes an uri parameter.
-
-See <<lib-explorer#addsuccess, addSuccess>>, <<lib-explorer#addinformation, addInformation>>, <<lib-explorer#addwarning, addWarning>> and <<lib-explorer#adderror, addError>>.
-
-==== persistDocument
-
-===== create
-
-Since collectors now provide their own document-types, you also have to specify *documentTypeName* when persisting a document.
-Just make sure it matches a (lowercased and ascii folded) _name in the src/main/resources/documentTypes.json file.
-
-See <<lib-explorer#persistdocument, persistDocument>>.
-
-===== update
-
-Since [red]*uri* is no longer a required parameter to persistDocument, there is no way for a collector instance to automatically figure out which document node to *update*.
-If you want to *update* a document, rather than creating endless new ones, you have to lookup and provide the document node [lime]*_id* in your collector task implementation.
-
-See <<lib-explorer#querydocuments, queryDocuments>> and <<lib-explorer#persistdocument, persistDocument>>.
+For upgrading a collector from lib-explorer 3.x to 4.x, see the https://developer.enonic.com/docs/explorer/4.x/upgrade-collector[Explorer 4 documentation].

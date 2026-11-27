@@ -60,9 +60,19 @@ image::journal.png[List of completed collector jobs,1024]
 
 Optionally add e-mails to notify users about collector-related events.
 
-image::journal.png[List of completed collector jobs,1024]
+image::notifications.png[List of e-mail addresses to notify,1024]
 
-NOTE: For the e-mail notification to work, your Enonic XP deployment must be configured with an e-mail gateway.
+For the e-mail notification to work, your Enonic XP deployment must be configured with an e-mail gateway.
+
+The notifications are sent from the default sender of the XP installation, so this must be configured as well:
+
+.com.enonic.xp.mail.cfg
+[source,properties]
+----
+defaultFromEmail=noreply@company.com
+----
+
+See the https://developer.enonic.com/docs/platform/stable/config/system#mail[mail configuration] for details.
 
 == Schedule
 

@@ -8,6 +8,8 @@ Collect, index and search across multiple different datasources with Explorer.
 
 NOTE: tl;dr - visit the <<start#,getting started>> section.
 
+NOTE: This documentation covers Explorer 5, which requires Enonic XP 8.1 or later. If you are running Enonic XP 7, use Explorer 4 and its documentation, available from the version selector. See <<upgrading#, Upgrading>> for how to move from Explorer 4 to 5.
+
 These are the core concepts of Explorer:
 
 * <<collections#, Collections>> Each collection may hold a set of data, typically from a specific source.
