@@ -616,12 +616,24 @@ You can download and run browserless via Docker.
 <div class="paragraph">
 <p>An exciting feature of Explorer is that you may also build your own collectors. We prepared a dedicated <a href="https://developer.enonic.com/learn/building-custom-collectors">starter-kit and tutorial for building custom collectors</a> to give you a flying start.</p>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+For Explorer 4 and XP 7, create the project from the <code>xp7</code> branch of the starter: <code>enonic project create -r starter-collector -b xp7</code>
+</td>
+</tr>
+</table>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 10:26:04 UTC
+Last updated 2026-11-27 13:21:10 UTC
 </div>
 </div>
 </body>
