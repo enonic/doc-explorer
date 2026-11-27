@@ -444,6 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#introduction">Introduction</a></li>
 <li><a href="#interface_list">Interface list</a></li>
 <li><a href="#options">Options</a></li>
+<li><a href="#content_studio">Selecting an interface in Content Studio</a></li>
 </ul>
 </div>
 </div>
@@ -579,10 +580,58 @@ Read more about <a href="#synonyms">Synonyms</a>.
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="content_studio"><a class="link" href="#content_studio">Selecting an interface in Content Studio</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A site application that provides a search page will typically let the editor choose which interface to search. The Explorer library ships with an admin extension for this, which lists the available interfaces in a <a href="https://developer.enonic.com/docs/cms/stable/schemas/form-items/customselector">CustomSelector</a> input.</p>
+</div>
+<div class="paragraph">
+<p>To use it, include the Explorer library in your application:</p>
+</div>
+<div class="listingblock">
+<div class="title">build.gradle</div>
+<div class="content">
+<pre class="highlight"><code class="language-groovy" data-lang="groovy">dependencies {
+  include "com.enonic.lib:lib-explorer:5.x.x"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then add a <code>CustomSelector</code> input that references the <code>interfaceSelector</code> extension to your form:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">- type: "CustomSelector"
+  name: "interface"
+  label: "Interface"
+  occurrences:
+    min: 0
+    max: 1
+  extension: "interfaceSelector"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The value stored in the content is the name of the selected interface.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In Explorer 4 the selector was a service, referenced with <code>service</code> instead of <code>extension</code>.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

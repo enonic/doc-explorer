@@ -588,20 +588,23 @@ Note that the scheduler should be allowed to finish before it is triggered again
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="media/journal.png" alt="List of completed collector jobs" width="1024">
+<img src="media/notifications.png" alt="List of e-mail addresses to notify" width="1024">
 </div>
 </div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-For the e-mail notification to work, your Enonic XP deployment must be configured with an e-mail gateway.
-</td>
-</tr>
-</table>
+<div class="paragraph">
+<p>For the e-mail notification to work, your Enonic XP deployment must be configured with an e-mail gateway.</p>
+</div>
+<div class="paragraph">
+<p>The notifications are sent from the default sender of the XP installation, so this must be configured as well:</p>
+</div>
+<div class="listingblock">
+<div class="title">com.enonic.xp.mail.cfg</div>
+<div class="content">
+<pre class="highlight"><code class="language-properties" data-lang="properties">defaultFromEmail=noreply@company.com</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>See the <a href="https://developer.enonic.com/docs/platform/stable/config/system#mail">mail configuration</a> for details.</p>
 </div>
 </div>
 </div>
@@ -616,7 +619,7 @@ For the e-mail notification to work, your Enonic XP deployment must be configure
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

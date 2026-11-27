@@ -441,12 +441,17 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#from_1_x_4_x">From 1.x &#8594; 4.x</a>
+<li><a href="#from_4_x_5_x">From 4.x &#8594; 5.x</a>
 <ul class="sectlevel2">
-<li><a href="#synonyms_4_0">Synonyms 4.0</a></li>
-<li><a href="#upgrading_collectors">Upgrading collectors</a></li>
+<li><a href="#apis">APIs</a></li>
+<li><a href="#license">License</a></li>
+<li><a href="#notifications">Notifications</a></li>
+<li><a href="#explorer_admin">Explorer admin</a></li>
+<li><a href="#collectors_5">Collectors</a></li>
+<li><a href="#interface_selector_5">Interface selector</a></li>
 </ul>
 </li>
+<li><a href="#older_versions">Older versions</a></li>
 </ul>
 </div>
 </div>
@@ -474,36 +479,49 @@ Make sure you have snapshots, or a backup of your Explorer data available before
 </div>
 </div>
 <div class="sect1">
-<h2 id="from_1_x_4_x"><a class="link" href="#from_1_x_4_x">From 1.x &#8594; 4.x</a></h2>
+<h2 id="from_4_x_5_x"><a class="link" href="#from_4_x_5_x">From 4.x &#8594; 5.x</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>After installing Explorer 4.0, it will automatically initiate a migration of all of your old data.</p>
+<p>Explorer 5 is the release for Enonic XP 8. It requires XP 8.1 or later, and cannot be installed on XP 7. Explorer 4 remains the version to use on XP 7, and cannot be installed on XP 8.</p>
 </div>
 <div class="paragraph">
-<p>When the automated upgrade is complete, a manual step will follow</p>
-</div>
-<div class="sect2">
-<h3 id="synonyms_4_0"><a class="link" href="#synonyms_4_0">Synonyms 4.0</a></h3>
-<div class="paragraph">
-<p>In order for the legacy synonyms to work in Explorer 4.0, Explorer needs to know which language(s) the old synonyms are written in. This is needed to apply optimal stemming at index time.</p>
+<p>The upgrade is therefore done as a part of upgrading your installation to XP 8:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Go to the Synonyms page and edit your Thesauri.
-First you pick which language(s) that Thesaurus will consist of. You may add more languages later.</p>
-<div class="paragraph">
-<p>Whatever language(s) you have choosen are now available in the <strong>from</strong> and <strong>to</strong> language dropdowns.</p>
-</div>
-<div class="paragraph">
-<p>Once you have filled those in, you can click btn:[Migrate], and the magic will happen :)
-Once that&#8217;s done click the <strong>[Save]</strong> button.</p>
-</div>
+<p>Follow the <a href="https://developer.enonic.com/docs/platform/stable/upgrade/xp7">XP 7 to XP 8 upgrade guide</a>. The Explorer data (collections, documents, document types, interfaces, synonyms, stop words, API keys and journals) is stored in regular XP repositories, and is moved together with the rest of your data.</p>
 </li>
 <li>
-<p>Repeat this step for each Thesauri until they are all migrated.</p>
+<p>Install Explorer 5 on the XP 8 installation. Explorer 4 and 5 are the same application, so version 5 takes the place of version 4.</p>
+</li>
+<li>
+<p>Upgrade any other application that depends on Explorer, see <a href="#collectors_5">Collectors</a> and <a href="#interface_selector_5">Interface selector</a> below.</p>
 </li>
 </ol>
+</div>
+<div class="paragraph">
+<p>The data model is the same in Explorer 4 and 5, so there is no Explorer-specific data migration and no manual step in the Explorer admin.</p>
+</div>
+<div class="sect2">
+<h3 id="apis"><a class="link" href="#apis">APIs</a></h3>
+<div class="paragraph">
+<p>The <a href="graphql.ahtml">GraphQL API</a> and the <a href="ingest.ahtml">Ingest API</a> have the same endpoints, API keys and request formats as before. Clients of the APIs do not need to change.</p>
+</div>
+<div class="paragraph">
+<p>If the APIs are exposed through vhosts, remember to bring the mappings along to the <code>com.enonic.xp.web.vhost.cfg</code> file of the XP 8 installation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="license"><a class="link" href="#license">License</a></h3>
+<div class="paragraph">
+<p>Explorer 5 is validated against the XP 8 license. A license installed for Explorer 4 on XP 7 is not valid for Explorer 5, so make sure you have an XP 8 license at hand, and install it from the top bar of the Explorer admin.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="notifications"><a class="link" href="#notifications">Notifications</a></h3>
+<div class="paragraph">
+<p>The e-mails sent after a collector job were previously sent from a fixed Enonic address. They are now sent from the default sender of your XP installation, which must be configured for the notifications to be sent. See <a href="collections.ahtml#notifications">Notifications</a>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -512,24 +530,70 @@ Once that&#8217;s done click the <strong>[Save]</strong> button.</p>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Your old Thesauri may have been a "jungle" of multiple languages. Each synonym has a language dropdown, so it&#8217;s easy to change language on it.
+This change was introduced in Explorer 4.7, and only affects you if you upgrade from an older version.
 </td>
 </tr>
 </table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="upgrading_collectors"><a class="link" href="#upgrading_collectors">Upgrading collectors</a></h3>
+<h3 id="explorer_admin"><a class="link" href="#explorer_admin">Explorer admin</a></h3>
 <div class="paragraph">
-<p>We have created a dedicated document with details on how to <a href="upgrade-collector.ahtml">upgrade a custom collector</a>.</p>
+<p>Explorer is now launched from the new XP menu of XP 8, and the menu is also available from the top bar of the Explorer admin. Apart from this, the Explorer admin works as before.</p>
 </div>
+</div>
+<div class="sect2">
+<h3 id="collectors_5"><a class="link" href="#collectors_5">Collectors</a></h3>
+<div class="paragraph">
+<p>The built-in <a href="collectors.ahtml#the_webcrawler_collector">Webcrawler</a> is upgraded together with Explorer, and existing collections using it keep their configuration and schedules.</p>
+</div>
+<div class="paragraph">
+<p>Custom collectors are separate applications that must be upgraded to XP 8 and rebuilt with version 5 of the Explorer library. We have created a dedicated document with details on how to <a href="upgrade-collector.ahtml">upgrade a custom collector</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="interface_selector_5"><a class="link" href="#interface_selector_5">Interface selector</a></h3>
+<div class="paragraph">
+<p>Applications that let editors pick an Explorer interface in Content Studio, using the <code>interfaceSelector</code> that is bundled with the Explorer library, must be changed. In XP 8 the selector is an admin extension instead of a service, so the <code>CustomSelector</code> input must reference it with <code>extension</code> instead of <code>service</code>:</p>
+</div>
+<div class="listingblock">
+<div class="title">Explorer 4</div>
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;input name="interface" type="CustomSelector"&gt;
+  &lt;label&gt;Interface&lt;/label&gt;
+  &lt;config&gt;
+    &lt;service&gt;interfaceSelector&lt;/service&gt;
+  &lt;/config&gt;
+&lt;/input&gt;</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Explorer 5</div>
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">- type: "CustomSelector"
+  name: "interface"
+  label: "Interface"
+  extension: "interfaceSelector"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>See <a href="interfaces.ahtml#content_studio">Selecting an interface in Content Studio</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="older_versions"><a class="link" href="#older_versions">Older versions</a></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For upgrading from Explorer 1.x to 4.x, see the <a href="https://developer.enonic.com/docs/explorer/4.x/upgrading">Explorer 4 upgrade notes</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

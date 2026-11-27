@@ -442,7 +442,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
 <li><a href="#introduction">Introduction</a></li>
-<li><a href="#usage">Usage</a></li>
+<li><a href="#usage">Usage</a>
+<ul class="sectlevel2">
+<li><a href="#typescript">TypeScript</a></li>
+</ul>
+</li>
 <li><a href="#constructor">Constructor</a></li>
 <li><a href="#methods">Methods</a>
 <ul class="sectlevel2">
@@ -492,9 +496,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-groovy" data-lang="groovy">dependencies {
-  include "com.enonic.lib:lib-explorer:4.x.x"
+  include "com.enonic.lib:lib-explorer:5.x.x"
 }</code></pre>
 </div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Version 5 of the library requires Enonic XP 8.1 or later. Use version 4 for XP 7.
+</td>
+</tr>
+</table>
 </div>
 <div class="paragraph">
 <p>In your task controller, add a require statement:</p>
@@ -524,6 +540,47 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 <div class="paragraph">
 <p>You are now ready to use the API.</p>
+</div>
+<div class="sect2">
+<h3 id="typescript"><a class="link" href="#typescript">TypeScript</a></h3>
+<div class="paragraph">
+<p>Type definitions for the library are available on npm as <a href="https://www.npmjs.com/package/@enonic-types/lib-explorer">@enonic-types/lib-explorer</a>. The version follows the version of the library.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">npm i --save-dev @enonic-types/lib-explorer</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add the library to <code>paths</code> in the <code>tsconfig.json</code> file used for the server-side code of your application:</p>
+</div>
+<div class="listingblock">
+<div class="title">tsconfig.json</div>
+<div class="content">
+<pre class="highlight"><code class="language-json" data-lang="json">{
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "types": ["@enonic-types/global"],
+    "paths": {
+      "/lib/explorer": ["./node_modules/@enonic-types/lib-explorer"],
+      "/lib/explorer/*": ["./node_modules/@enonic-types/lib-explorer/*"],
+      "/lib/xp/*": ["./node_modules/@enonic-types/lib-*"],
+      "@enonic/js-utils/types": ["./node_modules/@enonic/js-utils/types"],
+      "@enonic/js-utils/types/*": ["./node_modules/@enonic/js-utils/types/*"]
+    }
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The types can then be imported from the package:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-TypeScript" data-lang="TypeScript">import { Collector } from '/lib/explorer';
+import type { CollectorTaskConfig } from '@enonic-types/lib-explorer';</code></pre>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -1419,7 +1476,7 @@ log.info('Document persisted:%s', JSON.stringify(document, null, 4));</code></pr
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

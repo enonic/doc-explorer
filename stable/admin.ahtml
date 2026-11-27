@@ -509,7 +509,7 @@ Only users with "Explorer Admin" or "System Admin" roles can access the interfac
 </div>
 </div>
 <div class="paragraph">
-<p>Additionally, the top bar will have information about your installed license (unlock additional features), as well as current user and the conventional XP menu on the right hand side.</p>
+<p>Additionally, the top bar will have information about your installed license (unlock additional features), and the XP menu, which includes the current user, on the right hand side.</p>
 </div>
 </div>
 </div>
@@ -565,7 +565,7 @@ Only users with "Explorer Admin" or "System Admin" roles can access the interfac
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

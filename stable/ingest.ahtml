@@ -480,7 +480,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sect2">
 <h3 id="production_deployment"><a class="link" href="#production_deployment">Production deployment</a></h3>
 <div class="paragraph">
-<p>Use <a href="https://developer.enonic.com/docs/xp/stable/deployment/vhosts">vhosts</a> to deploy the API on a custom domain/URL.</p>
+<p>Use <a href="https://developer.enonic.com/docs/platform/stable/config/vhosts">vhosts</a> to deploy the API on a custom domain/URL.</p>
 </div>
 <div class="listingblock">
 <div class="title">com.enonic.xp.web.vhost.cfg</div>
@@ -642,7 +642,7 @@ Visit the API endpoint with your browser for a complete set of documentation.
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

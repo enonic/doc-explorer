@@ -441,49 +441,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#development">Development</a>
+<li><a href="#from_4_x_to_5_x">From 4.x to 5.x</a>
 <ul class="sectlevel2">
+<li><a href="#upgrade_the_application_to_xp_8">Upgrade the application to XP 8</a></li>
 <li><a href="#dependencies">Dependencies</a>
 <ul class="sectlevel3">
 <li><a href="#gradle_properties">gradle.properties</a></li>
 <li><a href="#build_gradle">build.gradle</a></li>
 </ul>
 </li>
+<li><a href="#task_descriptor">Task descriptor</a></li>
+<li><a href="#typescript">TypeScript</a></li>
+<li><a href="#notifications">Notifications</a></li>
 </ul>
 </li>
-<li><a href="#installation">Installation</a>
-<ul class="sectlevel2">
-<li><a href="#document_types">Document-types</a></li>
-<li><a href="#deprecations">Deprecations</a>
-<ul class="sectlevel3">
-<li><a href="#register">Register</a></li>
-<li><a href="#unregister">Unregister</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#configuration">Configuration</a>
-<ul class="sectlevel2">
-<li><a href="#collectors_json">collectors.json</a></li>
-<li><a href="#react_component">React Component</a></li>
-</ul>
-</li>
-<li><a href="#run">Run</a>
-<ul class="sectlevel2">
-<li><a href="#task">Task</a>
-<ul class="sectlevel3">
-<li><a href="#task_descriptor_xml">Task Descriptor XML</a></li>
-<li><a href="#journal">Journal</a></li>
-<li><a href="#persistdocument">persistDocument</a>
-<ul class="sectlevel4">
-<li><a href="#create">create</a></li>
-<li><a href="#update">update</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
+<li><a href="#older_versions">Older versions</a></li>
 </ul>
 </div>
 </div>
@@ -491,314 +463,149 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>In order to make further development easier and to clean up old tech dept both lib-explorer and app-explorer have gotten new major releases.
-As such there are some breaking changes to the API&#8217;s.</p>
-</div>
-<div class="paragraph">
-<p>This document explains what is needed to move from</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>lib-explorer-3.x.x to lib-explorer-4.x.x</p>
-</li>
-<li>
-<p>app-explorer-1.5.x to app-explorer-4.x.x</p>
-</li>
-</ul>
+<p>This document explains what is needed to move a custom collector to a new major version of Explorer.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="development"><a class="link" href="#development">Development</a></h2>
+<h2 id="from_4_x_to_5_x"><a class="link" href="#from_4_x_to_5_x">From 4.x to 5.x</a></h2>
 <div class="sectionbody">
+<div class="paragraph">
+<p>Explorer 5 is the release for Enonic XP 8. A collector built for Explorer 4 is an XP 7 application, and must be upgraded to XP 8 and rebuilt with lib-explorer 5 before it can be installed next to Explorer 5.</p>
+</div>
+<div class="paragraph">
+<p>This section explains what is needed to move from</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>lib-explorer-4.x.x to lib-explorer-5.x.x</p>
+</li>
+<li>
+<p>app-explorer-4.x.x to app-explorer-5.x.x</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The Collector API itself is unchanged: the <code>Collector</code> class, the <code>collectors.json</code> file, the <code>documentTypes.json</code> file and the React component of the collector form all work the same way as in Explorer 4.</p>
+</div>
+<div class="sect2">
+<h3 id="upgrade_the_application_to_xp_8"><a class="link" href="#upgrade_the_application_to_xp_8">Upgrade the application to XP 8</a></h3>
+<div class="paragraph">
+<p>A collector is a regular XP application, so start by following the general guide for <a href="https://developer.enonic.com/docs/code/stable/upgrade/xp7">upgrading Enonic apps from XP 7 to XP 8</a>. It covers the new Gradle setup, the <code>enonic.yaml</code> application descriptor and the conversion of XML descriptors to YAML.</p>
+</div>
+</div>
 <div class="sect2">
 <h3 id="dependencies"><a class="link" href="#dependencies">Dependencies</a></h3>
 <div class="sect3">
 <h4 id="gradle_properties"><a class="link" href="#gradle_properties">gradle.properties</a></h4>
 <div class="paragraph">
-<p>lib-explorer-4.0.0 (and app-explorer-4.0.0) requires xpVersion=7.12.2</p>
+<p>lib-explorer-5.0.0 (and app-explorer-5.0.0) requires XP 8.1.</p>
 </div>
 <div class="listingblock">
 <div class="title">gradle.properties</div>
 <div class="content">
-<pre class="highlight"><code class="language-properties" data-lang="properties">xpVersion=7.12.2</code></pre>
+<pre class="highlight"><code class="language-properties" data-lang="properties">xpVersion=8.1.1</code></pre>
 </div>
 </div>
 </div>
 <div class="sect3">
 <h4 id="build_gradle"><a class="link" href="#build_gradle">build.gradle</a></h4>
 <div class="paragraph">
-<p>In build.gradle you have to bump lib-explorer version to 4.0.0.</p>
+<p>In build.gradle you have to bump the lib-explorer version to 5.0.0.</p>
 </div>
 <div class="listingblock">
 <div class="title">build.gradle</div>
 <div class="content">
 <pre class="highlight"><code class="language-groovy" data-lang="groovy">dependencies {
-  include "com.enonic.lib:lib-explorer:4.x.x"
+  include "com.enonic.lib:lib-explorer:5.x.x"
 }</code></pre>
 </div>
 </div>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="installation"><a class="link" href="#installation">Installation</a></h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="document_types"><a class="link" href="#document_types">Document-types</a></h3>
 <div class="paragraph">
-<p>Collectors are now supposed to provide their own documentTypes.</p>
+<p>Other Enonic libraries used by your collector must be upgraded to their XP 8 versions as well.</p>
 </div>
-<div class="paragraph">
-<p>See <a href="https://developer.enonic.com/learn/building-custom-collectors/stable/document-type">Managed document types</a>.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="deprecations"><a class="link" href="#deprecations">Deprecations</a></h3>
-<div class="sect3">
-<h4 id="register"><a class="link" href="#register">Register</a></h4>
-<div class="ulist">
-<ul>
-<li>
-<p>In lib-explorer-3.0.0/app-explorer-1.5.0 the register function would log a deprecation warning.</p>
-</li>
-<li>
-<p>In lib-explorer-4.0.0/app-explorer-4.0.0 the register function will now throw a deprecation error.</p>
-</li>
-</ul>
-</div>
-<div class="admonitionblock important">
+<div class="admonitionblock note">
 <table>
 <tr>
 <td class="icon">
-<i class="fa icon-important" title="Important"></i>
+<i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The register function is deprecated and will throw an error!
+lib-explorer no longer depends on <code>lib-util</code> and <code>lib-guillotine</code>. If your collector imports <code>/lib/util</code> or <code>/lib/guillotine</code> without declaring them, add them to your own <code>build.gradle</code>.
 </td>
 </tr>
 </table>
 </div>
-<div class="paragraph">
-<p>Simply remove it from <code>src/main/resources/main.ts</code></p>
 </div>
 </div>
-<div class="sect3">
-<h4 id="unregister"><a class="link" href="#unregister">Unregister</a></h4>
-<div class="admonitionblock warning">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-warning" title="Warning"></i>
-</td>
-<td class="content">
-The unregister function is deprecated and will log a warning.
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>Simply remove it from <code>src/main/resources/main.ts</code></p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="configuration"><a class="link" href="#configuration">Configuration</a></h2>
-<div class="sectionbody">
 <div class="sect2">
-<h3 id="collectors_json"><a class="link" href="#collectors_json">collectors.json</a></h3>
+<h3 id="task_descriptor"><a class="link" href="#task_descriptor">Task descriptor</a></h3>
 <div class="paragraph">
-<p>The collectors.json file has been simplified a bit.</p>
+<p>XP 8 uses YAML descriptors, so the task descriptor of the collector must be converted from XML to YAML. The parameters passed to the task are the same as before.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>configAssetPath</code> has been renamed to <code>formAssetPath</code>.</p>
-</li>
-<li>
-<p><code>componentPath</code> has been replaced by <code>formLibraryName</code></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Renamed:</p>
-</div>
-<div class="literalblock">
+<div class="listingblock">
+<div class="title">src/main/resources/tasks/&lt;taskName&gt;/&lt;taskName&gt;.yaml</div>
 <div class="content">
-<pre>&lt; "configAssetPath": "collector/form/SampleCollector.esm.js",
-&gt; "formAssetPath": "collector/form/SampleCollector.esm.js",</pre>
+<pre class="highlight"><code class="language-yaml" data-lang="yaml">kind: "Task"
+description: "Collect"
+form:
+  - type: "TextLine"
+    name: "collectionId"
+    label: "Collection ID"
+    occurrences:
+      min: 0
+      max: 1
+  - type: "TextLine"
+    name: "collectorId"
+    label: "Collector ID"
+    occurrences:
+      min: 1
+      max: 1
+  - type: "TextLine"
+    name: "configJson"
+    label: "Config JSON"
+    occurrences:
+      min: 1
+      max: 1
+  - type: "TextLine"
+    name: "language"
+    label: "Language"
+    occurrences:
+      min: 0
+      max: 1</code></pre>
 </div>
-</div>
-<div class="paragraph">
-<p>Replaced:</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>&lt; "componentPath": "window.SampleCollector.Collector",
-&gt; "formLibraryName": "SampleCollector",</pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-The SampleCollector.tsx is now expected to export a React Component named <code>Collector</code>.
-</td>
-</tr>
-</table>
-</div>
-<div class="admonitionblock caution">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-caution" title="Caution"></i>
-</td>
-<td class="content">
-The old syntax is still supported, but might be removed in a future release.
-</td>
-</tr>
-</table>
 </div>
 </div>
 <div class="sect2">
-<h3 id="react_component"><a class="link" href="#react_component">React Component</a></h3>
+<h3 id="typescript"><a class="link" href="#typescript">TypeScript</a></h3>
 <div class="paragraph">
-<p>The previous way to implement a Collector React Component was strongly hooked to semantic-ui-react-form, which had various complexity issues.</p>
-</div>
-<div class="paragraph">
-<p>The new way uses React.forwardRef and React.useImperativeHandle in order for the (child) Collector component to provide callbacks that the (parent) Collection component can run when appropriate.</p>
+<p>Type definitions for lib-explorer are now published to npm as <a href="https://www.npmjs.com/package/@enonic-types/lib-explorer">@enonic-types/lib-explorer</a>, with the same version number as the library. If your collector has its own copies of these types, you can remove them.</p>
 </div>
 <div class="paragraph">
-<p>These are named <strong>afterReset</strong> and <strong>validate</strong>:</p>
+<p>See <a href="lib-explorer.ahtml#typescript">TypeScript</a> for how to set it up.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>When the <strong>[Reset]</strong> button is clicked: the (parent) Collection component will reset it&#8217;s state, but whatever state is internal to the (child) Collector component needs to be handled inside it&#8217;s <strong>afterReset</strong> function.</p>
-</li>
-<li>
-<p>When the <strong>[Save]</strong> button is clicked: the (parent) Collection component will validate it&#8217;s own input fields, but whatever inputs are provided by the (child) Collector component, should be handeled inside it&#8217;s own <strong>validate</strong> function.</p>
-</li>
-</ul>
 </div>
+<div class="sect2">
+<h3 id="notifications"><a class="link" href="#notifications">Notifications</a></h3>
 <div class="paragraph">
-<p>These props are removed:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong class="red">context</strong> object (sort of replaced by collectorConfig)</p>
-</li>
-<li>
-<p><strong class="red">dispatch</strong> function (sort of replaced by setCollectorConfig)</p>
-</li>
-<li>
-<p><strong class="red">isFirstRun</strong> ref (no longer needed)</p>
-</li>
-<li>
-<p><strong class="red">path</strong> string (no longer needed)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>These props are added:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong class="lime">collectorConfig</strong> (object)</p>
-</li>
-<li>
-<p><strong class="lime">setCollectorConfig</strong> (setState function)</p>
-</li>
-<li>
-<p><strong class="lime">setCollectorConfigErrorCount</strong> (setState function)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>This prop is untouched:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><strong class="green">explorer</strong> (object)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>See <a href="https://developer.enonic.com/learn/building-custom-collectors/stable/form">Collector form</a>.</p>
+<p>The e-mails sent when a collector job is done no longer use a fixed sender address. They are now sent from the default sender of the XP installation, see <a href="collections.ahtml#notifications">Notifications</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="run"><a class="link" href="#run">Run</a></h2>
+<h2 id="older_versions"><a class="link" href="#older_versions">Older versions</a></h2>
 <div class="sectionbody">
-<div class="sect2">
-<h3 id="task"><a class="link" href="#task">Task</a></h3>
-<div class="sect3">
-<h4 id="task_descriptor_xml"><a class="link" href="#task_descriptor_xml">Task Descriptor XML</a></h4>
-<div class="ulist">
-<ul>
-<li>
-<p><strong class="red">name</strong> has been replaced by <strong class="lime">collectionId</strong>.</p>
-</li>
-<li>
-<p><strong class="lime">language</strong> has been added.</p>
-</li>
-</ul>
-</div>
 <div class="paragraph">
-<p>See <a href="https://developer.enonic.com/learn/building-custom-collectors/stable/task#task_schema">Task schema</a>.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="journal"><a class="link" href="#journal">Journal</a></h4>
-<div class="paragraph">
-<p>collector.addSuccess() and collector.addError() no longer takes an uri parameter.</p>
-</div>
-<div class="paragraph">
-<p>See <a href="lib-explorer.ahtml#addsuccess">addSuccess</a>, <a href="lib-explorer.ahtml#addinformation">addInformation</a>, <a href="lib-explorer.ahtml#addwarning">addWarning</a> and <a href="lib-explorer.ahtml#adderror">addError</a>.</p>
-</div>
-</div>
-<div class="sect3">
-<h4 id="persistdocument"><a class="link" href="#persistdocument">persistDocument</a></h4>
-<div class="sect4">
-<h5 id="create"><a class="link" href="#create">create</a></h5>
-<div class="paragraph">
-<p>Since collectors now provide their own document-types, you also have to specify <strong>documentTypeName</strong> when persisting a document.
-Just make sure it matches a (lowercased and ascii folded) _name in the src/main/resources/documentTypes.json file.</p>
-</div>
-<div class="paragraph">
-<p>See <a href="lib-explorer.ahtml#persistdocument">persistDocument</a>.</p>
-</div>
-</div>
-<div class="sect4">
-<h5 id="update"><a class="link" href="#update">update</a></h5>
-<div class="paragraph">
-<p>Since <strong class="red">uri</strong> is no longer a required parameter to persistDocument, there is no way for a collector instance to automatically figure out which document node to <strong>update</strong>.
-If you want to <strong>update</strong> a document, rather than creating endless new ones, you have to lookup and provide the document node <strong class="lime">_id</strong> in your collector task implementation.</p>
-</div>
-<div class="paragraph">
-<p>See <a href="lib-explorer.ahtml#querydocuments">queryDocuments</a> and <a href="lib-explorer.ahtml#persistdocument">persistDocument</a>.</p>
-</div>
-</div>
-</div>
+<p>For upgrading a collector from lib-explorer 3.x to 4.x, see the <a href="https://developer.enonic.com/docs/explorer/4.x/upgrade-collector">Explorer 4 documentation</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>

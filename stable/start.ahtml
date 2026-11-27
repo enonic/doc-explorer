@@ -556,7 +556,7 @@ The template ensures that Explorer and all relevant dependencies are pre-install
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Only users with the role <code>system.admin</code>, or <code>com.enonic.explorer</code> (created when Explorer was installed) can see and access the Explorer admin.
+Only users with the role <code>system.admin</code>, or <code>com.enonic.app.explorer.admin</code> (created when Explorer was installed) can see and access the Explorer admin.
 </td>
 </tr>
 </table>
@@ -937,7 +937,7 @@ An interface in this context is not the actual user interface, but refers to the
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-27 09:55:51 UTC
+Last updated 2026-11-27 10:26:05 UTC
 </div>
 </div>
 </body>
